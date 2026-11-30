@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exploding Kittens Online</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Home Screen -->
+    <div id="screen-home" class="screen active">
+      <div class="container">
+        <h1>🐱 Exploding Kittens</h1>
+        <p class="subtitle">Chơi bài online với bạn bè</p>
+        
+        <div class="form-group">
+          <label for="playerName">Tên hiển thị</label>
+          <input type="text" id="playerName" placeholder="Nhập tên của bạn" maxlength="20" required>
+        </div>
+        
+        <div class="btn-group">
+          <button id="btnCreateRoom" class="btn btn-primary">Tạo phòng</button>
+          <button id="btnJoinRoom" class="btn btn-secondary">Vào phòng</button>
+        </div>
+        
+        <div id="joinRoomForm" class="hidden">
+          <div class="form-group">
+            <label for="roomCodeInput">Mã phòng</label>
+            <input type="text" id="roomCodeInput" placeholder="VD: A1B2C3" maxlength="6" style="text-transform: uppercase;">
+          </div>
+          <button id="btnConfirmJoin" class="btn btn-primary">Vào phòng</button>
+        </div>
+        
+        <div id="errorMessage" class="error-message hidden"></div>
+      </div>
+    </div>
+    
+    <!-- Lobby Screen -->
+    <div id="screen-lobby" class="screen">
+      <div class="container">
+        <div class="room-header">
+          <div class="room-code-container">
+            <span class="label">Mã phòng</span>
+            <div class="code-display">
+              <span id="roomCodeDisplay">-----</span>
+              <button id="btnCopyLink" class="btn btn-small">Sao chép link mời</button>
+            </div>
+          </div>
+          <div class="player-count">
+            <span id="playerCount">0</span>/10 người chơi
+          </div>
+        </div>
+        
+        <div class="seats-container" id="seatsContainer">
+          <!-- Seats will be rendered here -->
+        </div>
+        
+        <div id="lobbyMessage" class="lobby-message hidden"></div>
+        
+        <div class="btn-group" id="hostActions" style="display: none;">
+          <button id="btnDealCards" class="btn btn-primary btn-large" disabled>Chia bài thử</button>
+        </div>
+        
+        <button id="btnLeaveRoom" class="btn btn-danger btn-large">Rời phòng</button>
+      </div>
+    </div>
+    
+    <!-- Dealing Screen -->
+    <div id="screen-dealing" class="screen">
+      <div class="container">
+        <div class="room-header">
+          <div class="room-code-container">
+            <span class="label">Mã phòng</span>
+            <span id="roomCodeDisplayDealing" class="code-display-static">-----</span>
+          </div>
+          <div class="player-count">
+            <span id="playerCountDealing">0</span>/10 người chơi
+          </div>
+        </div>
+        
+        <div class="seats-container" id="seatsContainerDealing">
+          <!-- Seats will be rendered here -->
+        </div>
+        
+        <!-- My Cards Panel -->
+        <div id="myCardsPanel" class="my-cards-panel hidden">
+          <h3>Bài của bạn (5 lá)</h3>
+          <div id="myCards" class="cards-hand"></div>
+        </div>
+        
+        <div class="btn-group" id="hostActionsDealing" style="display: none;">
+          <button id="btnReDeal" class="btn btn-primary btn-large">Chia lại</button>
+          <button id="btnBackToLobby" class="btn btn-secondary btn-large">Về sảnh</button>
+        </div>
+        
+        <button id="btnLeaveRoomDealing" class="btn btn-danger btn-large">Rời phòng</button>
+      </div>
+    </div>
+  </div>
+  
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
