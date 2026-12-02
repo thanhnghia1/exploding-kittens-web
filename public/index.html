@@ -1,104 +1,128 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Exploding Kittens Online</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123c30">
+  <title>Mèo Nổ - Chơi cùng bạn bè</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="app">
-    <!-- Home Screen -->
-    <div id="screen-home" class="screen active">
-      <div class="container">
-        <h1>🐱 Exploding Kittens</h1>
-        <p class="subtitle">Chơi bài online với bạn bè</p>
-        
-        <div class="form-group">
-          <label for="playerName">Tên hiển thị</label>
-          <input type="text" id="playerName" placeholder="Nhập tên của bạn" maxlength="20" required>
-        </div>
-        
-        <div class="btn-group">
-          <button id="btnCreateRoom" class="btn btn-primary">Tạo phòng</button>
+  <main id="app">
+    <section id="screen-home" class="screen active">
+      <div class="home-card">
+        <div class="brand-mark">🐱</div>
+        <p class="eyebrow">TRÒ CHƠI BÀI TRỰC TUYẾN</p>
+        <h1>Mèo Nổ</h1>
+        <p class="subtitle">Tạo bàn, mời bạn bè và né những quả bom!</p>
+        <label for="playerName">Tên hiển thị</label>
+        <input id="playerName" type="text" maxlength="20" autocomplete="nickname" placeholder="Tên của bạn">
+        <div class="home-actions">
+          <button id="btnCreateRoom" class="btn btn-primary">Tạo phòng mới</button>
           <button id="btnJoinRoom" class="btn btn-secondary">Vào phòng</button>
         </div>
-        
-        <div id="joinRoomForm" class="hidden">
-          <div class="form-group">
-            <label for="roomCodeInput">Mã phòng</label>
-            <input type="text" id="roomCodeInput" placeholder="VD: A1B2C3" maxlength="6" style="text-transform: uppercase;">
+        <div id="joinRoomForm" class="join-form hidden">
+          <label for="roomCodeInput">Mã phòng</label>
+          <div class="join-controls">
+            <input id="roomCodeInput" type="text" maxlength="6" placeholder="VD: A1B2C3" autocomplete="off">
+            <button id="btnConfirmJoin" class="btn btn-primary">Vào</button>
           </div>
-          <button id="btnConfirmJoin" class="btn btn-primary">Vào phòng</button>
         </div>
-        
-        <div id="errorMessage" class="error-message hidden"></div>
+        <div id="errorMessage" class="notice notice-error hidden" role="status"></div>
       </div>
-    </div>
-    
-    <!-- Lobby Screen -->
-    <div id="screen-lobby" class="screen">
-      <div class="container">
-        <div class="room-header">
-          <div class="room-code-container">
-            <span class="label">Mã phòng</span>
-            <div class="code-display">
-              <span id="roomCodeDisplay">-----</span>
-              <button id="btnCopyLink" class="btn btn-small">Sao chép link mời</button>
+    </section>
+
+    <section id="screen-room" class="screen hidden">
+      <header class="room-topbar">
+        <a class="brand-small" href="#" aria-label="Mèo Nổ">🐱 <span>Mèo Nổ</span></a>
+        <div class="room-meta">
+          <span class="room-label">PHÒNG <strong id="roomCodeDisplay">------</strong></span>
+          <button id="btnCopyLink" class="btn btn-small btn-secondary">Sao chép link mời</button>
+          <span class="player-count"><strong id="playerCount">0</strong><span>/10 người</span></span>
+        </div>
+      </header>
+
+      <section id="lobbyPanel" class="lobby-panel">
+        <div class="lobby-heading">
+          <div>
+            <p class="eyebrow">SẢNH CHỜ</p>
+            <h2>Chờ bạn bè vào bàn</h2>
+          </div>
+          <span id="connectedCount" class="connected-pill">0 đang kết nối</span>
+        </div>
+        <p class="lobby-hint">Chia sẻ link mời để bạn bè ngồi vào bàn. Cần ít nhất 2 người để bắt đầu.</p>
+        <div id="lobbyPlayers" class="lobby-players"></div>
+        <div id="lobbyOptions" class="lobby-options hidden">
+          <label class="toggle-row">
+            <input id="comboMode" type="checkbox">
+            <span class="toggle-ui"></span>
+            <span><strong>Combo đặc biệt</strong><small>Cho phép đánh cặp hoặc bộ ba cùng tên để cướp bài</small></span>
+          </label>
+          <p id="deckNotice" class="deck-notice"></p>
+        </div>
+        <div class="lobby-footer">
+          <button id="btnStartGame" class="btn btn-primary btn-large" disabled>Bắt đầu ván</button>
+          <button id="btnLeaveRoom" class="btn btn-quiet">Rời phòng</button>
+        </div>
+        <div id="lobbyMessage" class="notice hidden" role="status"></div>
+      </section>
+
+      <section id="gamePanel" class="game-panel hidden">
+        <div class="game-statusbar">
+          <span id="turnStatus" class="turn-status">Đang chờ...</span>
+          <span id="gameModeLabel" class="game-mode-label"></span>
+        </div>
+
+        <div class="table-stage">
+          <div class="table-rim"><div class="felt"></div></div>
+          <div id="opponentSeats" class="opponent-seats"></div>
+          <div id="selfSeat" class="player-seat self-seat"></div>
+          <div class="table-center">
+            <div class="deck-zone">
+              <button id="drawPile" class="pile pile-draw" aria-label="Rút bài">
+                <span class="pile-back">🐾</span>
+                <span class="pile-label">RÚT BÀI</span>
+                <span id="drawCount" class="pile-count">0 lá</span>
+              </button>
+              <div id="discardPile" class="pile pile-discard">
+                <span class="discard-placeholder">Bài<br>bỏ</span>
+              </div>
             </div>
+            <div id="lastAction" class="last-action">Mời người chơi vào bàn</div>
           </div>
-          <div class="player-count">
-            <span id="playerCount">0</span>/10 người chơi
+          <div id="winnerBanner" class="winner-banner hidden"></div>
+        </div>
+
+        <section class="play-controls">
+          <div id="turnHint" class="turn-hint">Đang chờ lượt...</div>
+          <button id="drawButton" class="btn btn-primary draw-button" disabled>Rút bài</button>
+          <div id="reactionPanel" class="reaction-panel hidden"></div>
+        </section>
+
+        <section id="handTray" class="hand-tray">
+          <div class="hand-heading">
+            <div><strong>Bài trên tay</strong><span id="handCount">0 lá</span></div>
+            <span id="handHint">Chạm một lá để xem tác dụng</span>
           </div>
-        </div>
-        
-        <div class="seats-container" id="seatsContainer">
-          <!-- Seats will be rendered here -->
-        </div>
-        
-        <div id="lobbyMessage" class="lobby-message hidden"></div>
-        
-        <div class="btn-group" id="hostActions" style="display: none;">
-          <button id="btnDealCards" class="btn btn-primary btn-large" disabled>Chia bài thử</button>
-        </div>
-        
-        <button id="btnLeaveRoom" class="btn btn-danger btn-large">Rời phòng</button>
-      </div>
-    </div>
-    
-    <!-- Dealing Screen -->
-    <div id="screen-dealing" class="screen">
-      <div class="container">
-        <div class="room-header">
-          <div class="room-code-container">
-            <span class="label">Mã phòng</span>
-            <span id="roomCodeDisplayDealing" class="code-display-static">-----</span>
-          </div>
-          <div class="player-count">
-            <span id="playerCountDealing">0</span>/10 người chơi
-          </div>
-        </div>
-        
-        <div class="seats-container" id="seatsContainerDealing">
-          <!-- Seats will be rendered here -->
-        </div>
-        
-        <!-- My Cards Panel -->
-        <div id="myCardsPanel" class="my-cards-panel hidden">
-          <h3>Bài của bạn (5 lá)</h3>
-          <div id="myCards" class="cards-hand"></div>
-        </div>
-        
-        <div class="btn-group" id="hostActionsDealing" style="display: none;">
-          <button id="btnReDeal" class="btn btn-primary btn-large">Chia lại</button>
-          <button id="btnBackToLobby" class="btn btn-secondary btn-large">Về sảnh</button>
-        </div>
-        
-        <button id="btnLeaveRoomDealing" class="btn btn-danger btn-large">Rời phòng</button>
-      </div>
-    </div>
-  </div>
-  
+          <div id="myHand" class="cards-hand" aria-label="Bài trên tay"></div>
+        </section>
+        <footer class="game-footer">
+          <button id="btnNewGame" class="btn btn-primary hidden">Chơi ván mới</button>
+          <button id="btnBackToLobby" class="btn btn-secondary hidden">Về sảnh</button>
+        </footer>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="cardDialog" class="modal">
+    <form method="dialog" class="modal-close-form"><button class="modal-x" aria-label="Đóng">×</button></form>
+    <div id="cardDialogContent"></div>
+  </dialog>
+  <dialog id="choiceDialog" class="modal choice-modal">
+    <div id="choiceDialogContent"></div>
+  </dialog>
+  <div id="toast" class="toast hidden" role="status"></div>
+
   <script src="/socket.io/socket.io.js"></script>
   <script src="client.js"></script>
 </body>

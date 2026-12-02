@@ -3,15 +3,14 @@
 A real-time multiplayer Exploding Kittens card game built with Node.js, Express, and Socket.IO.
 
 ## Features
-- Create/join rooms with 6-character codes
-- Invite links with auto-fill room code
-- 2-10 players per room
-- Real-time seat updates
-- Card dealing (52 cards, 5 per player)
-- Private cards - only you see your cards
-- Host controls: Deal, Re-deal, Back to lobby
-- Page refresh resilience - restores your seat and cards
-- Mobile-friendly responsive design
+- Create and join 6-character rooms through invitation links
+- 2-10 players, with stable seats and reconnection after refresh
+- Oval felt-and-wood table; each player sees their seat at 6 o'clock
+- Private hands, turn status, draw/discard piles, and player counts
+- Complete turn flow for drawing, Exploding Kittens, Defuse, Attack, Skip, Favor, Shuffle, See the Future, Nope, and Cat Cards
+- Optional special combos, off by default
+- One deck for 2-5 players; two-deck custom rules for 6-10
+- Responsive layout with a horizontally scrollable hand on phones
 
 ## Local Development
 
@@ -92,17 +91,11 @@ flyctl deploy
 
 ## Testing Checklist
 
-- [ ] Create room → Get room code
-- [ ] Share invite link → Friend joins with pre-filled code
-- [ ] 2+ players → Host sees "Chia bài thử" button enabled
-- [ ] Click "Chia bài thử" → Each player sees 5 unique cards (01-52)
-- [ ] Other players see only card backs + count
-- [ ] Click "Chia lại" → New random cards dealt
-- [ ] Click "Về sảnh" → Back to lobby, cards cleared
-- [ ] Refresh page → Seat and cards restored
-- [ ] Player leaves → Seat freed, others notified
-- [ ] Host leaves → New host assigned automatically
-- [ ] Room full (10) → Shows "Phòng đã đầy"
+- [ ] Create a room and join with the invitation link in a second browser session
+- [ ] Start with 2, 5, and 10 participants; verify the draw pile counts (35, 16, and 33)
+- [ ] Verify only the local player's hand is visible, including after reload
+- [ ] Test card play, drawing, turn changes, Nope reactions, Favor, Defuse placement, and See the Future privacy
+- [ ] Check the table and hand tray at desktop and 390px mobile widths
 
 ## Tech Stack
 
@@ -114,8 +107,7 @@ flyctl deploy
 ## Future Enhancements
 
 - Persistent storage (Redis/Database)
-- Game logic (Exploding Kitten cards, actions)
-- Animations and card graphics
+- Artwork for cards
 - Sound effects
 - Chat system
 - Spectator mode
